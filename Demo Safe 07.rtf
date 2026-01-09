@@ -1,0 +1,913 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh18000\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8">\
+  <title>SafeExchange \'96 Escrow MVP Demo</title>\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+  <style>\
+    :root \{\
+      --bg: #020617;\
+      --bg-alt: #0b1220;\
+      --card: #020617;\
+      --accent: #38bdf8;\
+      --accent-soft: rgba(56,189,248,0.12);\
+      --accent-strong: #0ea5e9;\
+      --danger: #f97373;\
+      --success: #22c55e;\
+      --text-main: #e2e8f0;\
+      --text-muted: #94a3b8;\
+      --border-subtle: rgba(148,163,184,0.4);\
+      --shadow-soft: 0 22px 45px rgba(15,23,42,0.9);\
+      --radius-lg: 18px;\
+      --radius-md: 12px;\
+      --radius-pill: 999px;\
+    \}\
+\
+    * \{\
+      box-sizing: border-box;\
+      margin: 0;\
+      padding: 0;\
+    \}\
+\
+    body \{\
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",\
+        "Segoe UI", Roboto, sans-serif;\
+      background: radial-gradient(circle at top, #0f172a 0, #020617 55%);\
+      color: var(--text-main);\
+      min-height: 100vh;\
+      display: flex;\
+      align-items: stretch;\
+      justify-content: center;\
+      padding: 24px;\
+    \}\
+\
+    .shell \{\
+      width: 100%;\
+      max-width: 1200px;\
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(15,23,42,0.98));\
+      border-radius: 24px;\
+      box-shadow: var(--shadow-soft);\
+      border: 1px solid rgba(148,163,184,0.3);\
+      display: grid;\
+      grid-template-columns: minmax(260px, 320px) 1fr;\
+      overflow: hidden;\
+    \}\
+\
+    /* LEFT PANE */\
+\
+    .sidebar \{\
+      padding: 20px 22px;\
+      border-right: 1px solid rgba(51,65,85,0.9);\
+      background: radial-gradient(circle at top left, #020617 0, #020617 40%, #020617 100%);\
+      display: flex;\
+      flex-direction: column;\
+      gap: 20px;\
+    \}\
+\
+    .brand \{\
+      display: flex;\
+      align-items: center;\
+      gap: 12px;\
+    \}\
+\
+    .brand-logo \{\
+      width: 40px;\
+      height: 40px;\
+      border-radius: 18px;\
+      background: radial-gradient(circle at 20% 0, #38bdf8 0, #0ea5e9 36%, #0f172a 85%);\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      font-size: 20px;\
+      box-shadow: 0 0 0 1px rgba(125,211,252,0.4);\
+    \}\
+\
+    .brand-text-title \{\
+      font-size: 19px;\
+      font-weight: 700;\
+      letter-spacing: 0.04em;\
+      text-transform: uppercase;\
+    \}\
+\
+    .brand-text-sub \{\
+      font-size: 12px;\
+      color: var(--text-muted);\
+    \}\
+\
+    .pill \{\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 8px;\
+      border-radius: var(--radius-pill);\
+      padding: 6px 12px;\
+      background: rgba(15,23,42,0.9);\
+      border: 1px solid rgba(148,163,184,0.4);\
+      font-size: 11px;\
+      color: var(--text-muted);\
+    \}\
+\
+    .pill-dot \{\
+      width: 7px;\
+      height: 7px;\
+      border-radius: 50%;\
+      background: radial-gradient(circle, #22c55e 0, #166534 75%);\
+      box-shadow: 0 0 8px rgba(34,197,94,0.7);\
+    \}\
+\
+    .hero-copy \{\
+      margin-top: 6px;\
+    \}\
+\
+    .hero-title \{\
+      font-size: 22px;\
+      font-weight: 700;\
+      line-height: 1.25;\
+      margin-bottom: 8px;\
+    \}\
+\
+    .hero-subtitle \{\
+      font-size: 13px;\
+      color: var(--text-muted);\
+      line-height: 1.5;\
+    \}\
+\
+    .stats-grid \{\
+      margin-top: 16px;\
+      display: grid;\
+      grid-template-columns: repeat(2, minmax(0,1fr));\
+      gap: 10px;\
+    \}\
+\
+    .stat-card \{\
+      padding: 12px;\
+      border-radius: var(--radius-md);\
+      background: radial-gradient(circle at top, rgba(15,23,42,1) 0, #020617 70%);\
+      border: 1px solid rgba(51,65,85,0.8);\
+    \}\
+\
+    .stat-label \{\
+      font-size: 11px;\
+      color: var(--text-muted);\
+      text-transform: uppercase;\
+      letter-spacing: 0.08em;\
+      margin-bottom: 6px;\
+    \}\
+\
+    .stat-value \{\
+      font-size: 16px;\
+      font-weight: 600;\
+    \}\
+\
+    .stat-foot \{\
+      margin-top: 6px;\
+      font-size: 11px;\
+      color: var(--accent);\
+    \}\
+\
+    .timeline \{\
+      margin-top: 4px;\
+      padding: 12px;\
+      border-radius: var(--radius-md);\
+      background: rgba(15,23,42,0.96);\
+      border: 1px dashed rgba(148,163,184,0.5);\
+    \}\
+\
+    .timeline-title \{\
+      font-size: 11px;\
+      text-transform: uppercase;\
+      letter-spacing: 0.1em;\
+      color: var(--text-muted);\
+      margin-bottom: 8px;\
+    \}\
+\
+    .timeline-step \{\
+      display: flex;\
+      gap: 10px;\
+      align-items: flex-start;\
+      font-size: 12px;\
+      margin-bottom: 4px;\
+    \}\
+\
+    .timeline-step-num \{\
+      width: 18px;\
+      height: 18px;\
+      border-radius: 999px;\
+      border: 1px solid rgba(148,163,184,0.7);\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      font-size: 10px;\
+      color: var(--accent);\
+    \}\
+\
+    .credit \{\
+      margin-top: auto;\
+      padding-top: 8px;\
+      font-size: 11px;\
+      color: var(--text-muted);\
+      border-top: 1px solid rgba(30,41,59,0.9);\
+    \}\
+\
+    /* RIGHT PANE */\
+\
+    .main \{\
+      padding: 20px 22px 22px;\
+      display: flex;\
+      flex-direction: column;\
+      gap: 14px;\
+      background: radial-gradient(circle at top right, #020617 0, #020617 40%, #020617 100%);\
+    \}\
+\
+    .tabs \{\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: center;\
+      gap: 6px;\
+    \}\
+\
+    .tab-list \{\
+      display: inline-flex;\
+      padding: 3px;\
+      border-radius: var(--radius-pill);\
+      background: rgba(15,23,42,0.95);\
+      border: 1px solid rgba(51,65,85,0.9);\
+    \}\
+\
+    .tab-btn \{\
+      border: none;\
+      background: transparent;\
+      color: var(--text-muted);\
+      font-size: 12px;\
+      padding: 8px 14px;\
+      border-radius: var(--radius-pill);\
+      cursor: pointer;\
+      transition: all 0.18s ease;\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 6px;\
+    \}\
+\
+    .tab-btn span.icon \{\
+      font-size: 14px;\
+    \}\
+\
+    .tab-btn.active \{\
+      background: radial-gradient(circle at top, var(--accent-strong), #0369a1);\
+      color: #e0f2fe;\
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.5);\
+    \}\
+\
+    .tab-btn:not(.active):hover \{\
+      background: rgba(15,23,42,0.95);\
+      color: var(--text-main);\
+    \}\
+\
+    .user-pill \{\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 10px;\
+      padding: 5px 11px;\
+      border-radius: var(--radius-pill);\
+      background: rgba(15,23,42,0.96);\
+      border: 1px solid rgba(51,65,85,0.9);\
+      font-size: 11px;\
+      color: var(--text-muted);\
+    \}\
+\
+    .user-avatar \{\
+      width: 22px;\
+      height: 22px;\
+      border-radius: 50%;\
+      background: linear-gradient(135deg, #38bdf8, #22c55e);\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      font-size: 11px;\
+      font-weight: 600;\
+    \}\
+\
+    .user-pill span.badge \{\
+      color: var(--success);\
+      font-size: 11px;\
+    \}\
+\
+    .content \{\
+      flex: 1;\
+      display: grid;\
+      grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);\
+      gap: 14px;\
+    \}\
+\
+    .card \{\
+      border-radius: var(--radius-lg);\
+      background: radial-gradient(circle at top, #020617 0, #020617 60%, #020617 100%);\
+      border: 1px solid rgba(51,65,85,0.85);\
+      padding: 16px 16px 14px;\
+      position: relative;\
+      overflow: hidden;\
+    \}\
+\
+    .card-header-row \{\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: flex-start;\
+      gap: 10px;\
+      margin-bottom: 8px;\
+    \}\
+\
+    .card-title \{\
+      font-size: 15px;\
+      font-weight: 600;\
+    \}\
+\
+    .card-subtitle \{\
+      font-size: 12px;\
+      color: var(--text-muted);\
+    \}\
+\
+    .pill-mini \{\
+      font-size: 10px;\
+      padding: 4px 9px;\
+      border-radius: var(--radius-pill);\
+      border: 1px solid rgba(148,163,184,0.7);\
+      color: var(--text-muted);\
+    \}\
+\
+    .field-grid \{\
+      margin-top: 10px;\
+      display: grid;\
+      grid-template-columns: repeat(2, minmax(0, 1fr));\
+      gap: 10px;\
+    \}\
+\
+    .field \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 4px;\
+    \}\
+\
+    label \{\
+      font-size: 11px;\
+      color: var(--text-muted);\
+      text-transform: uppercase;\
+      letter-spacing: 0.08em;\
+    \}\
+\
+    input,\
+    select,\
+    textarea \{\
+      border-radius: 10px;\
+      border: 1px solid rgba(51,65,85,0.9);\
+      background: rgba(15,23,42,0.98);\
+      color: var(--text-main);\
+      font-size: 13px;\
+      padding: 8px 9px;\
+      outline: none;\
+      font-family: inherit;\
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;\
+    \}\
+\
+    input:focus,\
+    select:focus,\
+    textarea:focus \{\
+      border-color: var(--accent);\
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.4);\
+      background: #020617;\
+    \}\
+\
+    textarea \{\
+      resize: vertical;\
+      min-height: 72px;\
+    \}\
+\
+    .inline-fields \{\
+      display: grid;\
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);\
+      gap: 10px;\
+      margin-top: 10px;\
+    \}\
+\
+    .info-row \{\
+      margin-top: 10px;\
+      font-size: 11px;\
+      color: var(--text-muted);\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: center;\
+    \}\
+\
+    .info-row strong \{\
+      color: var(--accent);\
+      font-weight: 600;\
+    \}\
+\
+    .btn-row \{\
+      margin-top: 12px;\
+      display: flex;\
+      gap: 8px;\
+      flex-wrap: wrap;\
+    \}\
+\
+    .btn \{\
+      border-radius: var(--radius-pill);\
+      border: none;\
+      font-size: 12px;\
+      font-weight: 500;\
+      padding: 8px 14px;\
+      cursor: pointer;\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 6px;\
+      transition: all 0.16s ease;\
+      white-space: nowrap;\
+    \}\
+\
+    .btn-primary \{\
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);\
+      color: #0b1120;\
+      box-shadow: 0 12px 25px rgba(34,197,94,0.35);\
+    \}\
+\
+    .btn-primary:hover \{\
+      transform: translateY(-1px);\
+      box-shadow: 0 16px 30px rgba(34,197,94,0.45);\
+    \}\
+\
+    .btn-ghost \{\
+      background: rgba(15,23,42,0.95);\
+      color: var(--text-muted);\
+      border: 1px solid rgba(51,65,85,0.9);\
+    \}\
+\
+    .btn-ghost:hover \{\
+      color: var(--text-main);\
+      border-color: rgba(148,163,184,0.9);\
+    \}\
+\
+    .badge-row \{\
+      display: flex;\
+      gap: 6px;\
+      flex-wrap: wrap;\
+      margin-top: 6px;\
+    \}\
+\
+    .badge \{\
+      font-size: 10px;\
+      padding: 4px 8px;\
+      border-radius: var(--radius-pill);\
+      background: rgba(15,23,42,0.95);\
+      border: 1px solid rgba(51,65,85,0.9);\
+      color: var(--text-muted);\
+      display: inline-flex;\
+      align-items: center;\
+      gap: 5px;\
+    \}\
+\
+    .badge.success \{\
+      border-color: rgba(34,197,94,0.7);\
+      color: #bbf7d0;\
+      background: rgba(6,78,59,0.5);\
+    \}\
+\
+    .badge.warning \{\
+      border-color: rgba(234,179,8,0.75);\
+      color: #fef9c3;\
+      background: rgba(113,63,18,0.4);\
+    \}\
+\
+    .events-list \{\
+      margin-top: 10px;\
+      font-size: 12px;\
+      display: grid;\
+      gap: 8px;\
+    \}\
+\
+    .event-item \{\
+      padding: 7px 9px;\
+      border-radius: 10px;\
+      background: rgba(15,23,42,0.96);\
+      border: 1px solid rgba(30,64,175,0.8);\
+      display: flex;\
+      justify-content: space-between;\
+      align-items: center;\
+      gap: 8px;\
+    \}\
+\
+    .event-main \{\
+      display: flex;\
+      flex-direction: column;\
+      gap: 2px;\
+    \}\
+\
+    .event-title \{\
+      font-size: 12px;\
+      font-weight: 500;\
+    \}\
+\
+    .event-meta \{\
+      font-size: 11px;\
+      color: var(--text-muted);\
+    \}\
+\
+    .event-chip \{\
+      font-size: 11px;\
+      padding: 4px 9px;\
+      border-radius: var(--radius-pill);\
+      background: rgba(15,23,42,0.96);\
+      border: 1px solid rgba(56,189,248,0.6);\
+      color: #bae6fd;\
+    \}\
+\
+    .note \{\
+      margin-top: 9px;\
+      font-size: 11px;\
+      color: var(--text-muted);\
+    \}\
+\
+    .note strong \{\
+      color: var(--accent);\
+    \}\
+\
+    .progress-bar \{\
+      position: relative;\
+      margin-top: 8px;\
+      height: 6px;\
+      border-radius: 999px;\
+      background: rgba(15,23,42,0.96);\
+      overflow: hidden;\
+      border: 1px solid rgba(30,64,175,0.8);\
+    \}\
+\
+    .progress-fill \{\
+      position: absolute;\
+      inset: 0;\
+      width: 68%;\
+      border-radius: inherit;\
+      background: linear-gradient(90deg, #22c55e, #0ea5e9);\
+      box-shadow: 0 0 12px rgba(56,189,248,0.9);\
+    \}\
+\
+    @media (max-width: 960px) \{\
+      .shell \{\
+        grid-template-columns: 1fr;\
+      \}\
+      .sidebar \{\
+        border-right: none;\
+        border-bottom: 1px solid rgba(30,41,59,0.9);\
+      \}\
+    \}\
+\
+    @media (max-width: 720px) \{\
+      body \{\
+        padding: 12px;\
+      \}\
+      .shell \{\
+        border-radius: 18px;\
+      \}\
+      .content \{\
+        grid-template-columns: 1fr;\
+      \}\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <div class="shell">\
+    <!-- LEFT PANE -->\
+    <aside class="sidebar">\
+      <div class="brand">\
+        <div class="brand-logo">\uc0\u55357 \u57057 \u65039 </div>\
+        <div>\
+          <div class="brand-text-title">SafeExchange</div>\
+          <div class="brand-text-sub">Escrow for real\uc0\u8209 world marketplaces</div>\
+        </div>\
+      </div>\
+\
+      <div class="pill">\
+        <span class="pill-dot"></span>\
+        <span>Live MVP demo \'95 Funds simulated only</span>\
+      </div>\
+\
+      <div class="hero-copy">\
+        <div class="hero-title">\
+          Never EFT a stranger again.\
+        </div>\
+        <div class="hero-subtitle">\
+          SafeExchange locks money in escrow until the buyer is happy and the seller has proof. Built for Facebook Marketplace, Gumtree, Jiji and OLX.\
+        </div>\
+      </div>\
+\
+      <div class="stats-grid">\
+        <div class="stat-card">\
+          <div class="stat-label">protected volume (demo)</div>\
+          <div class="stat-value">R 128,500</div>\
+          <div class="stat-foot">0 scams \'95 19 deals</div>\
+        </div>\
+        <div class="stat-card">\
+          <div class="stat-label">avg. dispute time</div>\
+          <div class="stat-value">42 min</div>\
+          <div class="stat-foot">AI + human review</div>\
+        </div>\
+      </div>\
+\
+      <div class="timeline">\
+        <div class="timeline-title">how the escrow works</div>\
+        <div class="timeline-step">\
+          <div class="timeline-step-num">1</div>\
+          <div>Buyer pays into SafeExchange instead of seller\'92s account.</div>\
+        </div>\
+        <div class="timeline-step">\
+          <div class="timeline-step-num">2</div>\
+          <div>Seller ships with tracking; buyer receives and verifies.</div>\
+        </div>\
+        <div class="timeline-step">\
+          <div class="timeline-step-num">3</div>\
+          <div>Funds auto\uc0\u8209 release to seller or refund to buyer if there\'92s a valid dispute.</div>\
+        </div>\
+      </div>\
+\
+      <div class="credit">\
+        This MVP is a clickable prototype: perfect for showing investors and partners how SafeExchange will feel in production.\
+      </div>\
+    </aside>\
+\
+    <!-- RIGHT PANE -->\
+    <main class="main">\
+      <header class="tabs">\
+        <div class="tab-list">\
+          <button class="tab-btn active" data-tab="buy">\
+            <span class="icon">\uc0\u55357 \u57042 </span> Buy safely\
+          </button>\
+          <button class="tab-btn" data-tab="sell">\
+            <span class="icon">\uc0\u55357 \u56550 </span> Sell with escrow\
+          </button>\
+          <button class="tab-btn" data-tab="timeline">\
+            <span class="icon">\uc0\u55357 \u56522 </span> Live escrow timeline\
+          </button>\
+        </div>\
+        <div class="user-pill">\
+          <div class="user-avatar">AB</div>\
+          <span>Demo account</span>\
+          <span class="badge">\'95 0 chargebacks</span>\
+        </div>\
+      </header>\
+\
+      <section class="content">\
+        <!-- BUY TAB -->\
+        <div class="card" data-panel="buy">\
+          <div class="card-header-row">\
+            <div>\
+              <div class="card-title">Create a protected purchase</div>\
+              <div class="card-subtitle">\
+                Use this when buying from a stranger on Facebook Marketplace, Gumtree or Jiji.\
+              </div>\
+            </div>\
+            <span class="pill-mini">Buyer view</span>\
+          </div>\
+\
+          <div class="field-grid">\
+            <div class="field">\
+              <label>Item</label>\
+              <input type="text" placeholder="e.g. iPhone 15 Pro 256GB">\
+            </div>\
+            <div class="field">\
+              <label>Seller name</label>\
+              <input type="text" placeholder="Name as shown in chat">\
+            </div>\
+          </div>\
+\
+          <div class="inline-fields">\
+            <div class="field">\
+              <label>Amount (ZAR)</label>\
+              <input id="buy-amount" type="number" placeholder="8000" value="8000">\
+            </div>\
+            <div class="field">\
+              <label>Payment method</label>\
+              <select>\
+                <option>Instant EFT (SA)</option>\
+                <option>Card (Visa/Mastercard)</option>\
+                <option>Stablecoin (USDC)</option>\
+              </select>\
+            </div>\
+          </div>\
+\
+          <div class="info-row">\
+            <span>SafeExchange fee (demo): <strong>R 240 (3%)</strong></span>\
+            <span>Total you pay: <strong>R 8,240</strong></span>\
+          </div>\
+\
+          <div class="badge-row">\
+            <span class="badge success">Funds held in escrow \'96 seller never sees your card/EFT details</span>\
+            <span class="badge">Release only happens once you\'92re happy or dispute is resolved</span>\
+          </div>\
+\
+          <div class="btn-row">\
+            <button class="btn btn-primary" onclick="simulateEscrowCreate()">\
+              \uc0\u55357 \u56594  Lock funds in escrow\
+            </button>\
+            <button class="btn btn-ghost" onclick="simulateLink()">\
+              \uc0\u55357 \u56599  Copy payment link for seller\
+            </button>\
+          </div>\
+\
+          <p class="note">\
+            When you click <strong>Lock funds in escrow</strong>, imagine the money leaving your bank and sitting in a SafeExchange trust account.\
+            The seller only sees \'93Payment secured \'96 ship now\'94.\
+          </p>\
+        </div>\
+\
+        <!-- SELL TAB -->\
+        <div class="card" data-panel="sell" style="display:none;">\
+          <div class="card-header-row">\
+            <div>\
+              <div class="card-title">Create a \'93Pay via SafeExchange\'94 link</div>\
+              <div class="card-subtitle">\
+                Share this link in your listing or chat so buyers can\'92t scam you with fake proofs of payment.\
+              </div>\
+            </div>\
+            <span class="pill-mini">Seller view</span>\
+          </div>\
+\
+          <div class="field-grid">\
+            <div class="field">\
+              <label>Item title</label>\
+              <input type="text" placeholder="e.g. PS5 Digital Edition + 2 controllers">\
+            </div>\
+            <div class="field">\
+              <label>Category</label>\
+              <select>\
+                <option>Phones & laptops</option>\
+                <option>Consoles & gaming</option>\
+                <option>Furniture</option>\
+                <option>Vehicles</option>\
+                <option>Other</option>\
+              </select>\
+            </div>\
+          </div>\
+\
+          <div class="inline-fields">\
+            <div class="field">\
+              <label>Price (ZAR)</label>\
+              <input type="number" placeholder="9500" value="9500">\
+            </div>\
+            <div class="field">\
+              <label>Payout account (demo)</label>\
+              <select>\
+                <option>FNB \'95\'95\'95\'95 6789</option>\
+                <option>Standard Bank \'95\'95\'95\'95 1234</option>\
+                <option>Capitec \'95\'95\'95\'95 4521</option>\
+              </select>\
+            </div>\
+          </div>\
+\
+          <div class="info-row">\
+            <span>Buyer pays fee \'95 You receive: <strong>R 9,500</strong></span>\
+            <span>Funds release: <strong>24\'9648 hours</strong> after buyer confirms</span>\
+          </div>\
+\
+          <div class="btn-row">\
+            <button class="btn btn-primary" onclick="simulateSellerLink()">\
+              \uc0\u55358 \u56830  Generate escrow payment link\
+            </button>\
+            <button class="btn btn-ghost" onclick="simulatePayout()">\
+              \uc0\u55357 \u56504  Simulate payout to my bank\
+            </button>\
+          </div>\
+\
+          <p class="note">\
+            As a seller, you never again rely on screenshots or \'93I\'92ll send proof now\'94.\
+            SafeExchange tells you in plain language: <strong>\'93Payment secured \'96 safe to ship\'94</strong>.\
+          </p>\
+        </div>\
+\
+        <!-- TIMELINE TAB -->\
+        <div class="card" data-panel="timeline" style="display:none;">\
+          <div class="card-header-row">\
+            <div>\
+              <div class="card-title">Live escrow timeline (demo)</div>\
+              <div class="card-subtitle">\
+                This shows how a single high\uc0\u8209 value deal moves through SafeExchange instead of risky EFTs.\
+              </div>\
+            </div>\
+            <span class="pill-mini">End\uc0\u8209 to\u8209 end flow</span>\
+          </div>\
+\
+          <div class="events-list">\
+            <div class="event-item">\
+              <div class="event-main">\
+                <div class="event-title">Buyer locked R 8,000 in escrow</div>\
+                <div class="event-meta">Instant EFT \'95 Today \'95 11:03</div>\
+              </div>\
+              <span class="event-chip">Escrow created</span>\
+            </div>\
+            <div class="event-item">\
+              <div class="event-main">\
+                <div class="event-title">Seller confirmed shipment</div>\
+                <div class="event-meta">Courier: FastWay \'95 Tracking #ZX9213</div>\
+              </div>\
+              <span class="event-chip">In transit</span>\
+            </div>\
+            <div class="event-item">\
+              <div class="event-main">\
+                <div class="event-title">Buyer submitted photo + completion code</div>\
+                <div class="event-meta">Condition: \'93Exactly as described\'94 \'95 No issues flagged</div>\
+              </div>\
+              <span class="event-chip">Verification</span>\
+            </div>\
+            <div class="event-item">\
+              <div class="event-main">\
+                <div class="event-title">Funds released to seller</div>\
+                <div class="event-meta">Payout: FNB \'95\'95\'95\'95 6789 \'95 ETA: 1 business day</div>\
+              </div>\
+              <span class="event-chip" style="border-color:rgba(34,197,94,0.7);color:#bbf7d0;">Completed</span>\
+            </div>\
+          </div>\
+\
+          <div class="progress-bar">\
+            <div class="progress-fill"></div>\
+          </div>\
+\
+          <p class="note">\
+            In production, every step above is timestamped and anchored on a blockchain audit trail.\
+            For this MVP, clicking the primary buttons simply simulates those events so investors and partners can feel the experience.\
+          </p>\
+        </div>\
+\
+        <!-- RIGHT COLUMN: SUMMARY / VALUE PROP -->\
+        <div class="card">\
+          <div class="card-header-row">\
+            <div>\
+              <div class="card-title">Why this matters</div>\
+              <div class="card-subtitle">\
+                1 in 3 marketplace users in South Africa report being scammed or nearly scammed. SafeExchange turns \'93EFT and hope\'94 into a predictable process.\
+              </div>\
+            </div>\
+            <span class="pill-mini">Investor summary</span>\
+          </div>\
+\
+          <ul style="margin-top: 8px; font-size: 12px; color: var(--text-muted); list-style: none; display: grid; gap: 6px;">\
+            <li>\'95 Massive pain: billions lost annually to marketplace scams in SA & Africa.</li>\
+            <li>\'95 Simple behaviour change: \'93Pay via SafeExchange\'94 instead of directly to strangers.</li>\
+            <li>\'95 Clear monetisation: 2.5\'963.5% fee on high\uc0\u8209 value items + yield + pro plans.</li>\
+            <li>\'95 Defensible: regulated, data\uc0\u8209 rich, first\u8209 mover in P2P escrow for classifieds.</li>\
+          </ul>\
+\
+          <div class="badge-row">\
+            <span class="badge success">Built for Facebook Marketplace, Gumtree, Jiji, OLX</span>\
+            <span class="badge warning">This demo uses fake money \'96 safe to click everything</span>\
+          </div>\
+\
+          <div class="btn-row" style="margin-top: 14px;">\
+            <button class="btn btn-primary" onclick="alert('In a live product, this would start a real KYC + onboarding flow for a new user.')">\
+              \uc0\u55357 \u56960  Start full onboarding (demo)\
+            </button>\
+            <button class="btn btn-ghost" onclick="alert('In a live product, this would open a detailed metric dashboard for investors/partners.')">\
+              \uc0\u55357 \u56520  View metrics (demo)\
+            </button>\
+          </div>\
+        </div>\
+      </section>\
+    </main>\
+  </div>\
+\
+  <script>\
+    // Tab switching\
+    document.querySelectorAll('.tab-btn').forEach(btn => \{\
+      btn.addEventListener('click', () => \{\
+        const tab = btn.getAttribute('data-tab');\
+\
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));\
+        btn.classList.add('active');\
+\
+        document.querySelectorAll('[data-panel]').forEach(panel => \{\
+          panel.style.display = panel.getAttribute('data-panel') === tab ? 'block' : 'none';\
+        \});\
+      \});\
+    \});\
+\
+    // Demo interactions\
+    function simulateEscrowCreate() \{\
+      alert('Demo:\\n\\nFunds \'93R ' + (document.getElementById('buy-amount').value || '8000') + '\'94 would now be locked in escrow.\\n\\nSeller sees: \'93Payment secured via SafeExchange \'96 safe to ship.\'94');\
+    \}\
+\
+    function simulateLink() \{\
+      alert('Demo:\\n\\nA unique SafeExchange payment link is generated.\\n\\nYou would paste this into your Facebook/Gumtree/Jiji chat so the seller can see the deal is protected.');\
+    \}\
+\
+    function simulateSellerLink() \{\
+      alert('Demo:\\n\\nPayment link created.\\n\\nWhen a buyer pays via this link, SafeExchange verifies funds before you ship \'96 no more fake POP screenshots.');\
+    \}\
+\
+    function simulatePayout() \{\
+      alert('Demo:\\n\\nEscrow marked as completed.\\n\\nFunds released to your chosen bank account with an ETA of 1\'962 business days.');\
+    \}\
+  </script>\
+</body>\
+</html>\
+}
